@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Books Library - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Explore books, relax, and find your next read at the Digital Books Library — your cozy digital escape.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Header -->
+ <header>
+<div class="header-container">
+
+<div class="logo-area">
+<h1 class="library-name">𓍢ִ໋🌷͙֒⭑StoryShelf͙֒ ⭑</h1>
+<p class="tagline">A digital library where every story finds its place</p>
+</div>
+
+<nav>
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="genres.html">Explore</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<form class="search-bar" onsubmit="searchBook(); return false;">
+<input type="search" id="searchBox" placeholder="Search books...">
+<button type="submit">🔍</button>
+</form>
+
+</div>
+</header>
+
+<script>
+function searchBook() {
+
+let book = document.getElementById("searchBox").value.toLowerCase().trim();
+
+/* books with working pages */
+
+const availableBooks = {
+  "midnight": "midnightlib.html",
+  "eleanor": "eleanor.html",
+  "witches": "thewitches.html",
+  "bfg": "bfg.html",
+  "little": "littlewoman.html",
+  "stardust": "stardust.html",
+  "uprooted": "uprooted.html",
+  "harry": "harrypotter.html",
+  "percy": "percyJAckson.html",
+  "six": "sixofcrowns.html",
+  "astrophysics": "astrophysics.html",
+  "brief": "historyofTime.html",
+  "cosmos": "cosmoss.html",
+  "selfish": "selfishgene.html",
+  "origin": "originofspecies.html",
+  "hound": "houndof.html",
+  "murder": "murderonOrient.html",
+  "dragon": "girlwithtattoo.html",
+  "sleep": "bigsleep.html",
+  "moonstone": "moonstone.html",
+  "da vinci": "davinci.html",
+  "bourne": "boune.html",
+  "angels": "angels&Demons.html",
+  "silence": "silenceoflambs.html",
+  "hunt": "redoctober.html",
+  "leaves": "leavesofgrass.html",
+  "raven": "TheRaven.html",
+  "poems": "poemsbyEmily.html",
+  "songs": "songsofInnocence.html",
+  "waste": "wasteland.html"
+    
+
+};
+
+/* books without pages yet */
+
+const comingSoonBooks = {
+  "hunger": "The Hunger Games",
+  "journey": "Journey to the Center of the Earth",
+  "unfortunate": "A Series of Unfortunate Events",
+  "maze": "The Maze Runner",
+  "charlie": "Charlie and the Chocolate Factory",
+  "bear": "The Bear and the Nightingale",
+  "night": "The Night Circus",
+  "pataala": "Paatala Prophecy",
+  "chronicles": "The Chronicles of Narnia",
+  "golden": "The Golden Compass",
+  "gene" : "The Gene: An Intimate History",
+  "elegant": "The Elegant Universe",
+  "surely": "Surely You're Joking, Mr. Feynman!",
+  "structure": "The Structure of Scientific Revolutions",
+  "spring": "Silent Spring",
+  "gone": "Gone Girl",
+  "patient": "The Silent Patient",
+  "none": "And Then There Were None",
+  "woods": "In the Woods",
+  "rose": "The Name of the Rose",
+  "shutter": "Shutter Island",
+  "train": "The Girl on the Train",
+  "before": "Before I Go to Sleep",
+  "jackal": "The Day of the Jackal",
+  "pilgrim": "I Am Pilgrim",
+  "milk": "Milk and Honey",
+  "flowers": "The Sun and Her Flowers",
+  "ariel": "Ariel",
+  "devotions": "Devotions",
+  "complete": "The Complete Poems"
+};
+
+/* check available books */
+
+for (let key in availableBooks) {
+  if (book.includes(key)) {
+    window.location.href = availableBooks[key];
+    return;
+  }
+}
+
+/* check coming soon books */
+
+for (let key in comingSoonBooks) {
+  if (book.includes(key)) {
+    alert(comingSoonBooks[key] + " page is coming soon!");
+    return;
+  }
+}
+
+/* if nothing matches */
+
+alert("Book not found in the library.");
+
+}
+
+</script>
+
+
+  <!-- Main Content -->
+  <main>
+    <!-- Banner -->
+    <section class="genre-banner" id="home">
+      <img src="layoutimage.jpg">
+      <div class="banner-text">
+        <h2 class="banner-title">Read. Learn. Escape.</h2>
+        <p>Where calm meets curiosity.</p>
+    </div>
+    </section>
+<!--Quote Section-->
+
+<section class="quotes-section">
+
+<div id="quoteCarousel" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<p class="quote">“Books are a uniquely portable magic.” — Stephen King</p>
+</div>
+
+<div class="carousel-item">
+<p class="quote">“A reader lives a thousand lives before he dies.” — George R. R. Martin</p>
+</div>
+
+<div class="carousel-item">
+<p class="quote">“So many books, so little time.” — Frank Zappa</p>
+</div>
+
+<div class="carousel-item">
+<p class="quote">“There is no friend as loyal as a book.” — Ernest Hemingway</p>
+</div>
+
+<div class="carousel-item">
+<p class="quote">“Reading gives us someplace to go when we have to stay where we are.” — Mason Cooley</p>
+</div>
+
+</div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#quoteCarousel" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#quoteCarousel" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+
+</section>
+
+  
+
+    <!-- Explore Categories -->
+    <section class="categories" id="categories">
+      <h3 class="section-title">Popular Genres</h3> 
+      <div class="category-list">
+        <a href="fiction.html" class="category-item">Fiction</a>
+        <a href="fantasy.html" class="category-item">Fantasy</a>
+        <a href="sci&tech.html" class="category-item">Science & Tech</a>
+        <a href="mystery.html" class="category-item">Mystery</a>
+       
+      </div>
+    </section>
+
+    <!-- Featured Books -->
+    <section class="featured" id="featured">
+      <h3 class="section-title">Featured Books</h3>
+      <div class="book-grid">
+        <article class="book-card">
+          <div class="book-cover">
+            <img src="midnightlib.png">
+          </div>
+          <h4 class="book-title">The Midnight Library</h4>
+          <p class="book-author">Matt Haig</p>
+          <span class="book-category">Fiction</span>
+          <a href="midnightlib.html" class="details-btn">View Details</a>
+        </article>
+
+        <article class="book-card">
+          <div class="book-cover">
+            <img src="stardust.png">
+          </div>
+          <h4 class="book-title">Stardust</h4>
+          <p class="book-author">Neil Gaiman</p>
+          <span class="book-category">Fantasy</span>
+          <a href="stardust.html" class="details-btn">View Details</a>
+        </article>
+
+        <article class="book-card">
+          <div class="book-cover">
+            <img src="astrophysics.png">
+          </div>
+          <h4 class="book-title">Astrophysics for People in a Hurry</h4>
+          <p class="book-author">Neil deGrasse Tyson</p>
+          <span class="book-category">Science & Tech</span>
+          <a href="astrophysics.html" class="details-btn">View Details</a>
+        </article>
+
+        <article class="book-card">
+          <div class="book-cover">
+            <img src="https://i.pinimg.com/1200x/74/0f/3c/740f3ca0aa869c4a60b20d8ddc3b385c.jpg">
+          </div>
+          <h4 class="book-title">The Hound of the Baskervilles</h4>
+          <p class="book-author">Arthur Conan Doyle</p>
+          <span class="book-category">Mystery</span>
+          <a href="houndof.html" class="details-btn ">View Details</a>
+        </article>
+        
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <h3 class="section-title">About Us</h3>
+      <p class="about-text">
+        Welcome to <strong>StoryShelf͙</strong> — your online space to read, explore, and breathe.
+        We’re here to help you slow down, find joy in learning, and escape into stories that move you.
+      </p>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <h3 class="section-title">Contact Us</h3>
+      <p class="contact-text">📧 Email: info@StoryShelf.com</p>
+      <p class="contact-text">🌍 Location: Online & Everywhere</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 StoryShelf͙ | A calm place for curious readers</p>
+    <p><a href="#home" class="back-to-top">⬆ Back to Top</a></p>
+  </footer>
+
+  <!--JS BOOTSTRAP-->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
